@@ -1,0 +1,21 @@
+<html lang="en"><head><meta charset="utf-8">
+<title>Scheduled browser check</title>
+</head><body><h1>Scheduled browser check</h1>
+<p id="result">JavaScript has not run.</p>
+<script>
+  const result = document.getElementById("result");
+  try {
+    const key = "briefing-browser-check-v1";
+    let id = localStorage.getItem(key);
+    const isNew = id === null;
+    if (isNew) {
+      id = crypto.randomUUID();
+      localStorage.setItem(key, id);
+    }
+    result.textContent =
+      (isNew ? "NEW browser ID: " : "EXISTING browser ID: ") + id;
+  } catch {
+    result.textContent = "Browser storage unavailable.";
+  }
+</script>
+</body></html>
